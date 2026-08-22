@@ -1,0 +1,28 @@
+{
+  "name": "taskflow-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "pnpm --parallel run dev",
+    "build": "pnpm --recursive run build",
+    "test": "pnpm --filter @taskflow/api test",
+    "test:coverage": "pnpm --filter @taskflow/api test:coverage",
+    "db:generate": "pnpm --filter @taskflow/api db:generate",
+    "db:migrate": "pnpm --filter @taskflow/api db:migrate",
+    "db:seed": "pnpm --filter @taskflow/api db:seed",
+    "lint": "pnpm --recursive run lint",
+    "format": "prettier --write \"**/*.{ts,tsx,js,json,md}\""
+  },
+  "devDependencies": {
+    "prettier": "^3.5.0",
+    "typescript": "^5.7.3"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "bcrypt",
+      "esbuild",
+      "msgpackr-extract",
+      "sharp"
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+# TaskFlow — Multi-Tenant Architecture & REST API Spec
+
+TaskFlow is an enterprise-grade multi-tenant project management system.
+
+## Key Capabilities:
+- Multi-Tenant Row-Level Isolation (org_id based scoping via JWT).
+- Fastify REST API with OpenAPI/Swagger Documentation at /docs.
+- BullMQ + Redis background worker with 3 retries, exponential backoff (1s -> 2s -> 4s), and Dead-Letter Queue (DLQ).
+- PostgreSQL 16 schema with Drizzle ORM migrations, compound B-tree indexes, and Full-Text Search (FTS).
+- Next.js 15 App Router showcase with live persona switcher and interactive queue visualizer.
+
+## Endpoints Overview:
+- POST /auth/register - Register user and organization
+- POST /auth/login - Authenticate with bcrypt >= 12 and receive JWT access (15m) + refresh token (7d)
+- POST /auth/refresh - Refresh token rotation
+- POST /auth/logout - Revoke refresh token
+- POST /auth/logout-all - Revoke all active sessions
+- GET /projects - List organization projects
+- POST /projects - Create project
+- GET /projects/:id - Project details with status breakdown
+- PATCH /projects/:id - Update project
+- DELETE /projects/:id - Soft delete project (org_admin only)
+- POST /projects/:projectId/tasks - Create task
+- GET /projects/:projectId/tasks - List tasks with status/priority/date filters and offset/cursor pagination
+- GET /tasks/search?q=... - PostgreSQL tsvector full-text search
+- PATCH /tasks/bulk-status - Bulk task status update
+- POST /tasks/:id/assign - Assign user & enqueue BullMQ background email notification
+- GET /jobs/:id - BullMQ job execution status inspector (pending/active/completed/failed)
+- POST /tasks/:id/comments - Add sanitized comment
+- GET /health - Database and Redis health status
